@@ -1,0 +1,105 @@
+﻿@model De1_TranVanAnh_980.Models.SanPham
+
+@{
+    ViewBag.Title = "Thêm mới sản phẩm";
+}
+
+<h2 class="mb-3">Thêm mới sản phẩm</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@using (Html.BeginForm("Create", "SanPhams", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="card">
+        <div class="card-body">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+            <div class="row mb-3">
+                @Html.LabelFor(model => model.MaSP, htmlAttributes: new { @class = "col-sm-3 col-form-label fw-semibold" })
+                <div class="col-sm-9">
+                    @Html.EditorFor(model => model.MaSP, new { htmlAttributes = new { @class = "form-control", data_val_number = "Mã sản phẩm phải là số nguyên dương" } })
+                    @Html.ValidationMessageFor(model => model.MaSP, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                @Html.LabelFor(model => model.TenSP, htmlAttributes: new { @class = "col-sm-3 col-form-label fw-semibold" })
+                <div class="col-sm-9">
+                    @Html.EditorFor(model => model.TenSP, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.TenSP, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                @Html.LabelFor(model => model.SoLuong, htmlAttributes: new { @class = "col-sm-3 col-form-label fw-semibold" })
+                <div class="col-sm-9">
+                    @Html.EditorFor(model => model.SoLuong, new { htmlAttributes = new { @class = "form-control", data_val_number = "Số lượng phải là số hợp lệ" } })
+                    @Html.ValidationMessageFor(model => model.SoLuong, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                @Html.LabelFor(model => model.DonGia, htmlAttributes: new { @class = "col-sm-3 col-form-label fw-semibold" })
+                <div class="col-sm-9">
+                    @Html.EditorFor(model => model.DonGia, new { htmlAttributes = new { @class = "form-control", data_val_number = "Đơn giá phải là số hợp lệ" } })
+                    @Html.ValidationMessageFor(model => model.DonGia, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                @Html.LabelFor(model => model.MaHang, htmlAttributes: new { @class = "col-sm-3 col-form-label fw-semibold" })
+                <div class="col-sm-9">
+                    @Html.DropDownList("MaHang", null, "-- Chọn hãng sản xuất --", htmlAttributes: new { @class = "form-select" })
+                    @Html.ValidationMessageFor(model => model.MaHang, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                @Html.LabelFor(model => model.HinhAnh, htmlAttributes: new { @class = "col-sm-3 col-form-label fw-semibold" })
+                <div class="col-sm-9">
+                    <input type="file" name="ImageFile" id="ImageFile" accept="image/*" class="form-control" onchange="loadFile(event)" />
+                    @Html.ValidationMessageFor(model => model.HinhAnh, "", new { @class = "text-danger" })
+                    <div class="mt-2">
+                        <img id="output" src="#" alt="Xem trước ảnh" style="display: none; max-width: 180px; max-height: 180px; object-fit: cover;" class="img-thumbnail" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-9 offset-sm-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Thêm mới</button>
+                    @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary" })
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        if ($.validator && $.validator.messages) {
+            $.extend($.validator.messages, {
+                required: "Trường này không được để trống.",
+                number: "Vui lòng nhập giá trị số hợp lệ.",
+                digits: "Vui lòng chỉ nhập các chữ số."
+            });
+        }
+
+        function loadFile(event) {
+            var output = document.getElementById('output');
+            if (event.target.files && event.target.files[0]) {
+                output.src = URL.createObjectURL(event.target.files[0]);
+                output.style.display = 'inline-block';
+            } else {
+                output.src = '#';
+                output.style.display = 'none';
+            }
+        }
+    </script>
+}

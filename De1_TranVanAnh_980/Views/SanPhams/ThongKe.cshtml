@@ -1,0 +1,38 @@
+﻿@model IEnumerable<De1_TranVanAnh_980.Models.ThongKeHangSXViewModel>
+
+@{
+    ViewBag.Title = "Thống kê sản phẩm theo hãng sản xuất";
+    int stt = 1;
+}
+
+<h2 class="mb-3">Thống kê số lượng sản phẩm theo hãng sản xuất</h2>
+
+<table class="table table-bordered table-striped align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th style="width: 80px;">STT</th>
+            <th>@Html.DisplayNameFor(model => model.TenHang)</th>
+            <th>@Html.DisplayNameFor(model => model.SoLuongSanPham)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@(stt++)</td>
+                <td>@Html.DisplayFor(modelItem => item.TenHang)</td>
+                <td>@Html.DisplayFor(modelItem => item.SoLuongSanPham)</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr class="fw-bold table-secondary">
+            <td colspan="2" class="text-end">Tổng cộng</td>
+            <td>@Model.Sum(x => x.SoLuongSanPham)</td>
+        </tr>
+    </tfoot>
+</table>
+
+<div>
+    @Html.ActionLink("Quay lại danh sách sản phẩm", "Index", null, new { @class = "btn btn-secondary" })
+</div>
